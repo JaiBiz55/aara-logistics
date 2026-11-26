@@ -1,0 +1,66 @@
+/* AARA Logistics: sunrise colour system
+   Add this file after the existing stylesheet. Fonts: Poppins (400,500,600,700,800).
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+*/
+:root{
+  --aara-night:#1C0F55;      /* page / header / footer base */
+  --aara-night-deep:#12083A; /* footer, client strip */
+  --aara-purple:#6A2A8E;
+  --aara-pink:#E24A78;
+  --aara-orange:#FF8F3F;
+  --aara-horizon:#FFC24D;
+  --aara-gold:#FFB33A;       /* primary buttons, accents */
+  --aara-gold-hover:#FFC25C;
+  --aara-sun-deep:#F2602A;
+  --aara-cream:#FFF6E0;      /* text on dark */
+  --aara-ink:#1E0B57;        /* text on gold buttons */
+  --aara-kicker:#FFE9A0;     /* small uppercase labels */
+  --aara-sunrise:linear-gradient(180deg,#1C0F55 0%,#33196F 22%,#5A2487 42%,#8A2F8F 58%,#C23F80 74%,#F2605F 88%,#FF9A45 96%,#FFC24D 100%);
+  --aara-font:"Poppins","Segoe UI",system-ui,sans-serif;
+}
+
+/* 1. Every section / screen gets the full sunrise range (indigo at top, glowing horizon at bottom) */
+.aara-sunrise{
+  background:var(--aara-sunrise);
+  color:var(--aara-cream);
+  box-shadow:inset 0 -3px 0 rgba(255,233,160,.75); /* horizon line between sections */
+  font-family:var(--aara-font);
+}
+.aara-sunrise h1,.aara-sunrise h2,.aara-sunrise h3{color:var(--aara-cream);text-shadow:0 2px 20px rgba(18,8,58,.4)}
+.aara-sunrise .aara-kicker{color:var(--aara-kicker);letter-spacing:.2em;text-transform:uppercase;font-weight:600;font-size:13px}
+
+/* 2. Cards, FAQ rows, forms: dark glass so text stays readable on the bright part of the gradient */
+.aara-glass{
+  background:rgba(18,8,58,.55);
+  border:1px solid rgba(255,246,224,.2);
+  border-radius:18px;
+  color:var(--aara-cream);
+}
+
+/* 3. Buttons */
+.aara-btn-gold{background:var(--aara-gold);color:var(--aara-ink);border:2px solid transparent;border-radius:999px;font-weight:600;padding:0 24px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.aara-btn-gold:hover{background:var(--aara-gold-hover)}
+.aara-btn-outline{background:transparent;color:var(--aara-cream);border:2px solid rgba(255,246,224,.7);border-radius:999px;font-weight:600;padding:0 24px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.aara-btn-outline:hover{border-color:var(--aara-gold);color:var(--aara-gold)}
+.aara-chip{background:var(--aara-gold);color:var(--aara-ink);border-radius:999px;padding:8px 18px;font-weight:500;font-size:14px}
+
+/* 4. Header, client strip, footer */
+.aara-header{background:rgba(18,8,58,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,246,224,.12);color:var(--aara-cream)}
+.aara-header a{color:rgba(255,246,224,.85);text-decoration:none}
+.aara-header a:hover{color:var(--aara-gold)}
+.aara-strip{background:var(--aara-night-deep);color:var(--aara-cream)}
+.aara-footer{background:var(--aara-night-deep);color:rgba(255,246,224,.8);border-top:6px solid;border-image:linear-gradient(90deg,#FFB33A,#FF8F3F,#E24A78,#6A2A8E) 1}
+.aara-footer a:hover{color:var(--aara-gold)}
+
+/* 5. Form fields */
+.aara-field{font:inherit;font-size:16px;color:var(--aara-ink);background:var(--aara-cream);border:2px solid transparent;border-radius:12px;padding:12px 14px;width:100%}
+.aara-field:focus{border-color:var(--aara-gold);outline:none}
+
+/* 6. Hero with the animated logo behind the headline (first screen only) */
+.aara-logo-bg{position:relative;overflow:hidden}
+.aara-logo-bg>*:not(canvas){position:relative;z-index:2}
+.aara-logo-canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,135vw);height:min(900px,135vw);opacity:.5;pointer-events:none;z-index:1}
+.aara-logo-bg h1{text-shadow:0 3px 30px rgba(18,8,58,.85),0 0 4px rgba(18,8,58,.5)}
+.aara-logo-bg p{text-shadow:0 2px 16px rgba(18,8,58,.95)}
+
+:focus-visible{outline:3px solid var(--aara-gold);outline-offset:3px}

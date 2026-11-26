@@ -35,17 +35,18 @@ export default function QuoteForm({ services }: { services: readonly string[] })
   }
 
   return (
-    <form className="quoteForm" onSubmit={submitQuote}>
-      <input name="name" placeholder="Name" required maxLength={80} />
-      <input name="email" type="email" placeholder="Email" required maxLength={120} />
-      <input name="phone" placeholder="Phone" maxLength={30} />
-      <select name="service" defaultValue="">
+    <form className="quoteForm aara-glass" onSubmit={submitQuote}>
+      <input className="aara-field" name="name" placeholder="Name" required maxLength={80} />
+      <input className="aara-field" name="company" placeholder="Company" required maxLength={100} />
+      <input className="aara-field" name="phone" placeholder="Phone" required maxLength={30} />
+      <input className="aara-field" name="email" type="email" placeholder="Email" required maxLength={120} />
+      <select className="aara-field" name="service" defaultValue="" required>
         <option value="" disabled>Service</option>
         {services.map((service) => <option key={service}>{service}</option>)}
       </select>
-      <textarea name="message" placeholder="Tell us about your movement" maxLength={1200} />
-      <input name="company" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <button type="submit">{sent ? 'Request received ✓' : 'Request a quote ↗'}</button>
+      <textarea className="aara-field" name="message" placeholder="Requirement" required maxLength={1200} />
+      <input name="companyWebsite" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <button className="aara-btn-gold" type="submit">{sent ? 'Request received ✓' : 'Request a quote ↗'}</button>
     </form>
   );
 }

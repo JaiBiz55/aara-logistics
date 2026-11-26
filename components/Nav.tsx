@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 const services = [
   ['Supply Chain Solutions', '/services/supply-chain-solutions'],
-  ['Warehouse Solutions', '/services/warehouse-equipment-rental'],
+  ['Warehouse & Equipment Rental', '/services/warehouse-equipment-rental'],
   ['Transportation FTL', '/services/transportation-ftl'],
   ['First Mile', '/services/first-mile'],
   ['Middle Mile', '/services/middle-mile'],
@@ -13,7 +13,7 @@ const services = [
   ['Quick Commerce', '/services/quick-commerce'],
   ['Dark Store Solutions', '/services/dark-store-solutions'],
   ['Delivery Solutions', '/services/delivery-solutions'],
-  ['Ecom Solution', '/services/ecom-solution'],
+  ['E-commerce Solutions', '/services/ecom-solution'],
   ['Cold Chain Logistics', '/services/cold-chain-logistics'],
 ];
 
@@ -43,9 +43,9 @@ export default function Nav() {
   }
 
   return (
-    <header className={`siteNav ${solid ? 'solid' : ''}`} onKeyDown={(event) => { if (event.key === 'Escape') { closeMenus(); (document.activeElement as HTMLElement | null)?.blur(); } }}>
+    <header className={`siteNav aara-header ${solid ? 'solid' : ''}`} onKeyDown={(event) => { if (event.key === 'Escape') { closeMenus(); (document.activeElement as HTMLElement | null)?.blur(); } }}>
       <div className="container navInnerNew">
-        <Link className="logo" href="/#top" onClick={closeMenus}><i />AARA <span>LOGISTICS</span></Link>
+        <Link className="logo" href="/#top" onClick={closeMenus} aria-label="AARA Logistics home"><img src="/aara-mark.svg" alt="" width="40" height="40" />AARA <span>LOGISTICS</span></Link>
         <nav aria-label="Main navigation">
           {links.slice(0, 1).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           <div className={`navServices ${servicesOpen ? 'is-open' : ''}`} onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>

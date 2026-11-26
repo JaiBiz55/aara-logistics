@@ -10,6 +10,7 @@ function formatWhatsAppMessage(payload: Record<string, string>) {
     'New enquiry from AARA Logistics',
     '',
     `Name: ${payload.name || 'Not provided'}`,
+    `Company: ${payload.company || 'Not provided'}`,
     `Email: ${payload.email || 'Not provided'}`,
     `Phone: ${payload.phone || 'Not provided'}`,
     `Service: ${payload.service || 'Not provided'}`,
@@ -29,16 +30,17 @@ export async function POST(req: Request) {
   const body = await req.json().catch(()=>null) as Record<string,unknown> | null;
   if (!body) return NextResponse.json({error:'Invalid request'},{status:400});
   const name = String(body.name ?? '').trim();
+  const company = String(body.company ?? '').trim();
   const email = String(body.email ?? '').trim();
   const phone = String(body.phone ?? '').trim();
   const service = String(body.service ?? '').trim();
   const message = String(body.message ?? '').trim();
-  const honeypot = String(body.company ?? '').trim();
+  const honeypot = String(body.companyWebsite ?? '').trim();
   if (honeypot) return NextResponse.json({ok:true});
-  if (name.length < 2 || name.length > 80 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 120 || phone.length > 30 || service.length > 100 || message.length > 1200) return NextResponse.json({error:'Please check the submitted details.'},{status:400});
+  if (name.length < 2 || name.length > 80 || company.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 120 || phone.length > 30 || service.length > 100 || message.length > 1200) return NextResponse.json({error:'Please check the submitted details.'},{status:400});
 
   const whatsappNumber = (process.env.COMPANY_WHATSAPP_NUMBER || DEFAULT_WHATSAPP_NUMBER).replace(/\D/g, '');
-  const whatsappText = formatWhatsAppMessage({ name, email, phone, service, message });
+  const whatsappText = formatWhatsAppMessage({ name, company, email, phone, service, message });
 
   if (process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID) {
     try {

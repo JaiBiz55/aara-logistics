@@ -23,7 +23,7 @@ type ServiceTourItem = {
 
 const tours: ServiceTourItem[] = [
   { name: 'Supply Chain Solutions', slug: 'supply-chain-solutions', visual: 'network', caption: 'CONNECTED NETWORK', note: 'Connect planning, inventory and delivery in one coordinated network.' },
-  { name: 'Warehouse Solutions', slug: 'warehouse-equipment-rental', visual: 'warehouse', caption: 'STORAGE & HANDLING', note: 'Flexible space, material handling equipment and fulfilment workflows.' },
+  { name: 'Warehouse & Equipment Rental', slug: 'warehouse-equipment-rental', visual: 'warehouse', caption: 'STORAGE & HANDLING', note: 'Flexible space, material handling equipment and fulfilment workflows.' },
   { name: 'Transportation FTL', slug: 'transportation-ftl', visual: 'truck', caption: 'DIRECT LINEHAUL', note: 'Dedicated full-truckload capacity for planned, direct lane movement.' },
   { name: 'First Mile', slug: 'first-mile', visual: 'pickup', caption: 'ORIGIN PICKUP', note: 'Scheduled pickups and careful freight intake at the point of origin.' },
   { name: 'Middle Mile', slug: 'middle-mile', visual: 'hub', caption: 'HUB TRANSFER', note: 'Coordinated hub transfers that keep freight moving between cities.' },

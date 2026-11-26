@@ -1,5 +1,5 @@
 :root{
-  --yellow:#FFD700; --blue:#003D7A; --navy:#001540; --ink:#0a1e36; --paper:#f4f8fc; --white:#fff; --muted:#5f7187; --line:#d9e3ee; --max:1320px;
+  --yellow:#FFB33A; --blue:#6A2A8E; --navy:#1C0F55; --ink:#1E0B57; --paper:#FFF6E0; --white:#FFF6E0; --muted:#FFF6E0; --line:rgba(255,246,224,.22); --max:1320px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--navy)}
@@ -505,3 +505,154 @@ img,video{max-width:100%}
 .serviceTourArtLabel,.serviceTourArtIndex{position:absolute;z-index:2;color:rgba(237,246,255,.72);font-size:8px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
 .serviceTourArtLabel{top:26px;left:28px}.serviceTourArtIndex{right:27px;bottom:24px;color:#ffd700}
 @media(max-width:700px){.serviceTourRow:nth-child(even) .serviceTourArt{order:0}.serviceTourArt{min-height:0;height:clamp(210px,57vw,310px)}.serviceTourArtwork{width:min(78%,430px);max-height:280px}.serviceTourArt:after{inset:13px;border-radius:14px}.serviceTourArtLabel{top:19px;left:21px;font-size:7px}.serviceTourArtIndex{right:20px;bottom:18px;font-size:7px}}
+
+/* Remove legacy navy/blue surfaces. The supplied sunrise palette owns every page. */
+:root{
+  --yellow:#FFB33A;
+  --blue:#6A2A8E;
+  --navy:#1C0F55;
+  --ink:#1E0B57;
+  --paper:#FFF6E0;
+  --muted:#FFF6E0;
+  --line:rgba(255,246,224,.22);
+}
+html,body{background:var(--aara-night,#1C0F55)}
+body{color:var(--aara-cream,#FFF6E0)}
+.sectionLight{background:var(--aara-sunrise)}
+.siteNav.solid,.mobileNav,.mobileNav.open{
+  background:rgba(18,8,58,.96);
+  border-color:rgba(255,246,224,.14);
+}
+.homePage,.solutionPage{background:var(--aara-sunrise);color:var(--aara-cream)}
+.homePage .homeHero,.homePage .statStrip,.homePage .serviceIndexSection,
+.homePage .warehouseTease,.homePage .videoBand,.homePage .coverageSection,.homePage .contactBand,
+.aboutSection,.whyUsSection,.processSection,.portfolioSection,.teamSection,.faqSection,
+.solutionHero,.solutionBody,.featureSection,.robotics,.ctaBand{
+  background:var(--aara-sunrise);
+  color:var(--aara-cream);
+}
+.clientSection,.clientSection.aara-strip{background:#12083A;border-color:rgba(255,246,224,.14)}
+.serviceTourRow,.portfolioCard,.teamCard,.serviceTourCopy,.whyUsSection .featureCard{
+  background:rgba(18,8,58,.55);
+  border:1px solid rgba(255,246,224,.20);
+  color:var(--aara-cream);
+}
+.serviceTourArt,.portfolioCard,.teamIllustration,.serviceTourVisual,.solutionVisual .motionScene{
+  background:linear-gradient(145deg,rgba(28,15,85,.92),rgba(106,42,142,.78));
+}
+.processCard,.featureCard,.stepGrid article,.rentalEquipmentCard,.faqItem,
+.testimonialNote,.cityCloud span,.detailStats div{
+  background:rgba(18,8,58,.55);
+  border-color:rgba(255,246,224,.20);
+  color:var(--aara-cream);
+}
+.processCard p,.featureCard p,.stepGrid article p,.rentalEquipmentCard p,
+.detailGrid p,.detailStats span,.faqItem>p,.faqGrid>div:first-child>p,
+.teamCard p,.portfolioCardCopy p,.serviceTourCopy p,.sectionLead{
+  color:rgba(255,246,224,.88);
+}
+.processHeading h2,.teamHeading h2,.faqGrid h2,.detailGrid h2,.featureSection h2,
+.processHeading h2 em,.teamHeading h2 em,.faqGrid h2 em{
+  color:var(--aara-cream);
+}
+.processHeading h2 em,.teamHeading h2 em,.faqGrid h2 em,.aboutCopy h2 em,
+.whyUsHeading h2 em,.portfolioHeading h2 em,.contactBand h2 em,.ctaBand h2 em{
+  color:var(--aara-gold);
+}
+.navQuote,.primaryBtn,.navQuote.aara-btn-gold,.primaryBtn.aara-btn-gold,
+.aara-btn-gold,.darkBtn,.ctaBand .darkBtn,.quoteForm button{
+  background:var(--aara-gold);
+  color:var(--aara-ink);
+  border-color:transparent;
+  box-shadow:none;
+}
+.navQuote:hover,.primaryBtn:hover,.aara-btn-gold:hover,.darkBtn:hover,
+.ctaBand .darkBtn:hover,.quoteForm button:hover{
+  background:var(--aara-gold-hover);
+  color:var(--aara-ink);
+  box-shadow:0 10px 24px rgba(18,8,58,.22);
+}
+.aara-btn-outline,.ghostBtn{
+  background:transparent;
+  color:var(--aara-cream);
+  border:2px solid rgba(255,246,224,.72);
+}
+.aara-header{background:rgba(18,8,58,.92)}
+.aara-footer,.footer,.homePage + .footer{
+  background:#12083A;
+  color:rgba(255,246,224,.82);
+  border-top:6px solid;
+  border-image:linear-gradient(90deg,#FFB33A,#FF8F3F,#E24A78,#6A2A8E) 1;
+}
+.footerNew nav a,.aara-footer a{color:rgba(255,246,224,.82)}
+.footerNew nav a:hover,.aara-footer a:hover{color:var(--aara-gold)}
+.quoteForm,.contactBand .quoteForm{background:rgba(18,8,58,.62);border-color:rgba(255,246,224,.22)}
+.quoteForm input,.quoteForm textarea,.quoteForm select,.aara-field{
+  background:var(--aara-cream);
+  color:var(--aara-ink);
+  border-color:transparent;
+}
+.quoteForm input:focus,.quoteForm textarea:focus,.quoteForm select:focus,.aara-field:focus{
+  border-color:var(--aara-gold);
+  outline:none;
+}
+.contactList a,.contactList>div{background:rgba(18,8,58,.55);border:1px solid rgba(255,246,224,.20)}
+.contactList span{color:var(--aara-kicker)}
+.solutionVignette{
+  background:linear-gradient(90deg,rgba(28,15,85,.90) 0%,rgba(51,25,111,.70) 42%,rgba(106,42,142,.12) 100%);
+}
+.solutionHero .solutionMeta,.solutionHero p{color:var(--aara-cream)}
+.ctaBand h2{color:var(--aara-ink)}
+
+/* AARA sunrise brand system */
+body{font-family:"Poppins","Segoe UI",system-ui,sans-serif}
+.homePage .aara-sunrise,.solutionPage .aara-sunrise{
+  background:var(--aara-sunrise);
+  color:var(--aara-cream);
+  box-shadow:inset 0 -3px 0 rgba(255,233,160,.75);
+}
+.homePage .aara-sunrise h1,.homePage .aara-sunrise h2,.homePage .aara-sunrise h3,
+.solutionPage .aara-sunrise h1,.solutionPage .aara-sunrise h2,.solutionPage .aara-sunrise h3{
+  color:var(--aara-cream);
+  text-shadow:0 2px 20px rgba(18,8,58,.4);
+}
+.homePage .aara-sunrise h2 em,.homePage .aara-sunrise h1 em{color:var(--aara-gold)}
+.homePage .aara-sunrise .sectionKicker,.homePage .aara-sunrise .sectionKicker.light,
+.solutionPage .aara-sunrise .sectionKicker{color:var(--aara-kicker)}
+.homePage .aara-sunrise .serviceTourCopy{background:rgba(18,8,58,.48)}
+.homePage .aara-sunrise .processCard,.homePage .aara-sunrise .featureCard,
+.homePage .aara-sunrise .portfolioCard,.homePage .aara-sunrise .faqItem,.homePage .aara-sunrise .quoteForm,
+.solutionPage .aara-sunrise .stepGrid article,.solutionPage .aara-sunrise .featureCard,
+.solutionPage .aara-sunrise .rentalEquipmentCard{background:rgba(18,8,58,.55);border-color:rgba(255,246,224,.2);color:var(--aara-cream)}
+.homePage .aara-sunrise p,.homePage .aara-sunrise .processCard p,.homePage .aara-sunrise .featureCard p,
+.homePage .aara-sunrise .portfolioCardCopy p,.homePage .aara-sunrise .faqItem>p,
+.solutionPage .aara-sunrise p{color:rgba(255,246,224,.88)}
+.homePage .aara-sunrise .faqItem summary,.homePage .aara-sunrise .faqItem summary span{color:var(--aara-cream)}
+.homePage .aara-sunrise .darkBtn,.navQuote.aara-btn-gold,.primaryBtn.aara-btn-gold{
+  background:var(--aara-gold);color:var(--aara-ink);border-color:transparent
+}
+.homePage .aara-sunrise .darkBtn:hover,.navQuote.aara-btn-gold:hover,.primaryBtn.aara-btn-gold:hover{
+  background:var(--aara-gold-hover)
+}
+.aara-btn-outline.ghostBtn{border:2px solid rgba(255,246,224,.7);color:var(--aara-cream)}
+.aara-header .logo{display:flex;align-items:center;gap:10px}
+.aara-header .logo img,.aara-footer .logo img{width:40px;height:40px}
+.aara-header .logo i{display:none}
+.aara-footer{border-top:6px solid;border-image:linear-gradient(90deg,#FFB33A,#FF8F3F,#E24A78,#6A2A8E) 1}
+.aara-footer .logo{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.aara-footer .logo span{font-size:9px;letter-spacing:.16em;opacity:.65}
+.homePage .quoteForm{gap:12px;padding:24px}
+.homePage .quoteForm input,.homePage .quoteForm select,.homePage .quoteForm textarea{color:var(--aara-ink)}
+.homePage .quoteForm textarea{grid-column:1/-1}
+.homePage .quoteForm .aara-btn-gold{width:100%;height:46px;border-radius:999px}
+.homePage .contactList a,.homePage .contactList div{background:rgba(18,8,58,.55);border:1px solid rgba(255,246,224,.2);border-radius:12px;padding:12px 14px}
+.homePage .contactList span{color:var(--aara-kicker)}
+.homePage .clientNames span{color:var(--aara-cream)}
+.homePage .aboutSection:after{background:linear-gradient(90deg,rgba(28,15,85,.96) 0%,rgba(28,15,85,.82) 38%,rgba(28,15,85,.18) 78%)}
+.homeHeroShade{background:linear-gradient(90deg,rgba(28,15,85,.82) 0%,rgba(28,15,85,.58) 42%,rgba(28,15,85,.12) 100%)}
+.homeHero .heroMini,.homeHero .heroBottomLine{color:var(--aara-kicker)}
+@media(max-width:700px){
+  .homePage .quoteForm{grid-template-columns:1fr;padding:16px}
+  .homePage .quoteForm textarea,.homePage .quoteForm .aara-btn-gold{grid-column:auto}
+  .aara-header .logo img,.aara-footer .logo img{width:36px;height:36px}
+}

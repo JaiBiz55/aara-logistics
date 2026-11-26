@@ -68,7 +68,7 @@ const pages = {
     index: '04', eyebrow: 'FIRST MILE', clip: '/media/services/india-forklift-container.mp4',
     title: 'PRECISION PICKUPS FROM SOURCE.',
     lead: 'Controlled origin collection, vendor coordination, and swift freight inwarding before network entry.',
-    description: 'Prevents uncoordinated supplier appointments, dock congestion, and unstandardized packaging from delaying downstream fulfillment.',
+    description: 'Prevents uncoordinated supplier appointments, dock congestion, and unstandardized packaging from delaying downstream fulfilment.',
     stats: [['98.9%', 'Pickup Window Adherence'], ['100%', 'Origin Audits'], ['Multi-Vendor', 'Aggregation'], ['Real-Time', 'Dock Status']],
     steps: [
       ['01', 'Vendor Scheduling', 'Coordinate supplier appointments and pickup windows.'],
@@ -87,7 +87,7 @@ const pages = {
   'middle-mile': {
     index: '05', eyebrow: 'MIDDLE MILE', clip: '/media/services/india-pallet-movement.mp4',
     title: 'HIGH-VELOCITY NETWORK LINEHAUL.',
-    lead: 'Rapid, hub-to-hub transportation connecting manufacturing plants, DCs, and city fulfillment hubs.',
+    lead: 'Rapid, hub-to-hub transportation connecting manufacturing plants, DCs, and city fulfilment hubs.',
     description: 'Eliminates inter-city transit bottlenecks, empty miles, and sorting delays at transfer hubs.',
     stats: [['24-48 Hr', 'Inter-State Transit'], ['Zero-Dwell', 'Cross-Docking'], ['Maximized', 'Load Density'], ['Scheduled', 'Linehauls']],
     steps: [
@@ -148,7 +148,7 @@ const pages = {
   'dark-store-solutions': {
     index: '08', eyebrow: 'DARK STORE SOLUTIONS', clip: '/media/services/dark-store.mp4',
     title: 'COMPACT MICRO-FULFILLMENT HUBS.',
-    lead: 'Dedicated urban fulfillment nodes closed to walk-in customers, engineered for high-frequency order assembly.',
+    lead: 'Dedicated urban fulfilment nodes closed to walk-in customers, engineered for high-frequency order assembly.',
     description: 'Replaces high commercial retail rents and distant warehouses with high-density urban micro-hubs.',
     stats: [['100%', 'Online Order Focus'], ['3x', 'Higher Picking Speed'], ['Lower', 'Last-Mile Cost'], ['24/7', 'Operations']],
     steps: [
@@ -158,10 +158,10 @@ const pages = {
       ['04', 'Rider Handoff', 'Hand completed orders to delivery riders.'],
     ],
     features: [
-      ['Strategic urban placement', 'Position fulfillment nodes near concentrated local demand.'],
+      ['Strategic urban placement', 'Position fulfilment nodes near concentrated local demand.'],
       ['Fast-moving SKU curation', 'Prioritize products with frequent local demand.'],
       ['Low-overhead infrastructure', 'Build compact operations around the required inventory flow.'],
-      ['Instant API store integration', 'Connect order systems with store inventory and fulfillment.'],
+      ['Instant API store integration', 'Connect order systems with store inventory and fulfilment.'],
       ['Dispatch-ready order staging', 'Organize packed orders by handoff window to support a smooth rider pickup.'],
     ],
   },
@@ -193,16 +193,16 @@ const pages = {
     stats: [['1-Day', 'Regional Delivery'], ['Automated', 'NDR & RTO Reduction'], ['Seamless', 'Shopify/Amazon API Sync'], ['99.9%', 'Order Precision']],
     steps: [
       ['01', 'Marketplace API Sync', 'Sync orders from marketplace and storefront APIs.'],
-      ['02', 'Auto Pick & Pack', 'Pick and pack orders through coordinated fulfillment.'],
+      ['02', 'Auto Pick & Pack', 'Pick and pack orders through coordinated fulfilment.'],
       ['03', 'Multi-Carrier Dispatch', 'Dispatch orders through the appropriate carrier network.'],
       ['04', 'Returns Processing', 'Receive, verify, and process returned items.'],
     ],
     features: [
-      ['Turnkey storefront API connections', 'Connect storefront order data with fulfillment operations.'],
+      ['Turnkey storefront API connections', 'Connect storefront order data with fulfilment operations.'],
       ['Automated NDR buyer verification', 'Verify buyer details when a delivery attempt needs follow-up.'],
       ['Frictionless reverse pickups', 'Coordinate returns collection from customers.'],
       ['Custom branded unboxing experience', 'Support a consistent branded presentation for delivered orders.'],
-      ['Order and returns visibility', 'Keep fulfillment, carrier and returns milestones clear across the order journey.'],
+      ['Order and returns visibility', 'Keep fulfilment, carrier and returns milestones clear across the order journey.'],
     ],
   },
   'cold-chain-logistics': {

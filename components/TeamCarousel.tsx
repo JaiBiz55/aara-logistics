@@ -13,7 +13,7 @@ const teams = [
   {
     title: 'Warehouse operations',
     category: 'WAREHOUSE & FULFILLMENT',
-    body: 'Coordinate receiving, storage, inventory movement and order preparation. Clear workflows help teams keep goods organized, support fulfillment needs and manage the transition from warehouse handling to dispatch.',
+    body: 'Coordinate receiving, storage, inventory movement and order preparation. Clear workflows help teams keep goods organized, support fulfilment needs and manage the transition from warehouse handling to dispatch.',
     visual: 'warehouse',
     visualLabel: 'WAREHOUSE FLOW',
   },
