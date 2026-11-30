@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>AARA Logistics</title>
-  <rect x="3" y="3" width="58" height="58" rx="12" fill="#FFD700" />
-  <path d="M19 47 28.5 17h7L45 47M23 35h18" fill="none" stroke="#001540" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <radialGradient id="mark" cx=".4" cy=".3" r=".9">
+      <stop offset="0" stop-color="#FFF3B0" />
+      <stop offset=".55" stop-color="#FFB33A" />
+      <stop offset="1" stop-color="#F2602A" />
+    </radialGradient>
+  </defs>
+  <circle cx="24" cy="24" r="23" fill="url(#mark)" />
+  <polygon transform="translate(9.6 9.2) scale(.6)" points="28,2 8,27 21,27 17,46 40,19 26.5,19" fill="#3F1D94" />
 </svg>
