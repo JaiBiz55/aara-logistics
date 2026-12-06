@@ -1,19 +1,22 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import LoadingSplash from '@/components/LoadingSplash';
-import { organizationStructuredData, serializeJsonLd, SITE_URL } from './seo';
+import { businessStructuredData, serializeJsonLd, SITE_URL } from './seo';
 import './globals.css';
 
+const siteTitle = 'AARA Logistics | Logistics & Delivery in India';
+const siteDescription = 'AARA Logistics provides transportation, warehousing, fulfilment and delivery services for businesses across India, with operations rooted in Bengaluru.';
+
 export const metadata: Metadata = {
-  title: 'AARA Logistics — Logistics, Fulfilment & Warehouse Solutions',
-  description: 'AARA Logistics and Technology Pvt Ltd — transport, fulfilment and warehouse solutions across India.',
+  title: siteTitle,
+  description: siteDescription,
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'AARA Logistics',
-    description: 'Transport, fulfilment and warehouse solutions across India.',
+    title: siteTitle,
+    description: siteDescription,
     url: SITE_URL,
     siteName: 'AARA Logistics',
     images: [{ url: '/media/aara-logistics-poster.jpg', width: 1200, height: 630, alt: 'AARA Logistics' }],
@@ -21,8 +24,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AARA Logistics',
-    description: 'Transport, fulfilment and warehouse solutions across India.',
+    title: siteTitle,
+    description: siteDescription,
     images: ['/media/aara-logistics-poster.jpg'],
   },
   icons: {
@@ -48,7 +51,7 @@ export default function RootLayout({children}:{children:React.ReactNode}){
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationStructuredData) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(businessStructuredData) }}
         />
         <LoadingSplash />
         {children}
