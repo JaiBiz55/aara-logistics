@@ -31,7 +31,7 @@ export default function DeferredVideo({
           preloadObserver.disconnect();
         }
       },
-      { rootMargin: '1400px 0px' },
+      { rootMargin: '600px 0px' },
     );
     const playbackObserver = new IntersectionObserver(
       ([entry]) => setVisible(entry.isIntersecting),
@@ -69,7 +69,7 @@ export default function DeferredVideo({
       muted
       loop
       playsInline
-      preload={shouldLoad ? 'auto' : 'none'}
+      preload={visible ? 'auto' : shouldLoad ? 'metadata' : 'none'}
     />
   );
 }

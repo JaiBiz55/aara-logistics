@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SolutionPage from '@/components/SolutionPage';
+import { ORGANIZATION_ID, serializeJsonLd, SITE_URL } from '@/app/seo';
 
 const pages = {
   'supply-chain-solutions': {
@@ -235,7 +236,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const page = pages[slug as keyof typeof pages];
   if (!page) return {};
-  return { title: `${page.title} - AARA Logistics`, description: page.lead };
+  const title = `${page.eyebrow} - AARA Logistics`;
+  const url = `${SITE_URL}/services/${slug}`;
+  return {
+    title,
+    description: page.lead,
+    alternates: { canonical: `/services/${slug}` },
+    openGraph: { title, description: page.lead, url, type: 'website' },
+    twitter: { card: 'summary_large_image', title, description: page.lead },
+  };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -243,5 +252,35 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const page = pages[slug as keyof typeof pages];
   if (!page) notFound();
   const steps = page.steps.map(([n, title, body]) => ({ n, title, body }));
-  return <SolutionPage solution={{ ...page, slug, steps }} />;
+  const url = `${SITE_URL}/services/${slug}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        name: page.eyebrow,
+        description: page.lead,
+        serviceType: page.eyebrow,
+        url,
+        provider: { '@id': ORGANIZATION_ID },
+        areaServed: { '@type': 'Country', name: 'India' },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/#services` },
+          { '@type': 'ListItem', position: 3, name: page.eyebrow, item: url },
+        ],
+      },
+    ],
+  };
+  return <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+    />
+    <SolutionPage solution={{ ...page, slug, steps }} />
+  </>;
 }

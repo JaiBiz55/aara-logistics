@@ -42,7 +42,7 @@ export default function ServiceTourVideo({
           preloadObserver.disconnect();
         }
       },
-      { rootMargin: '1400px 0px' },
+      { rootMargin: '600px 0px' },
     );
     const focusMargin = Math.round(window.innerHeight * 0.4);
     const focusObserver = new IntersectionObserver(
